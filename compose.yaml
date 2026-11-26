@@ -1,0 +1,23 @@
+services:
+  linux-security-lab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: linux-security-lab
+
+    hostname: kali-lab
+
+    stdin_open: true
+    tty: true
+
+    restart: "no"
+
+    volumes:
+      - ./rapports:/home/labuser/lab/rapports
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
